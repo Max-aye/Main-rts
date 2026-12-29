@@ -1,0 +1,9 @@
+osmium==4.4.0
+numpy
+shapely>=2.1
+pyarrow
+overturemaps
+requests
+rasterio
+scipy
+tifffile

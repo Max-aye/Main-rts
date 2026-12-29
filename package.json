@@ -1,0 +1,26 @@
+{
+  "name": "amur-walk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node tools/notices.mjs && vite build",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "single": "npm run build && node tools/package.mjs",
+    "lint": "eslint src tests/*.mjs tools/*.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "earcut": "^3.0.2",
+    "fflate": "^0.8.2",
+    "lucide": "^1.96.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "vite": "8.4.6"
+  }
+}
