@@ -4,6 +4,9 @@ https://opendatacommons.org/licenses/odbl/1-0/
 Geofabrik, Far Eastern Federal District, 2026-12-28T21:21:02Z.
 https://download.geofabrik.de/russia/far-eastern-fed-district/
 
+City and urban bus route databases: public/data/city.bin and src/transit-data.json.
+Available under ODbL 1.0 at https://github.com/Max-aye/Main-rts
+
 Additional points of interest from AllThePlaces (CC0), via Overture Maps
 Foundation, release 2026-12-16.0.
 https://www.alltheplaces.xyz/  https://overturemaps.org/attribution/

@@ -121,12 +121,12 @@ function gantry(b,g,city,t,d,side){
   b.box(f,0,y+1.91,.236,.47,1.52,.38,0x212425,M.plastic)
   for(let i=0;i<3;i++){
     const Y=2.19+i*.485
-    b.rod(p(0,Y,.41),p(0,Y,.481),.157,i?0x343936:0x16e892,i?M.plastic:M.light,12)
+    b.rod(p(0,Y,.41),p(0,Y,.481),.157,0x343936,117+i,12)
     b.box(f,0,y+Y+.19,.529,.411,.04,.289,0x232627,M.rail)
   }
   const q=local(f,0,-.214,0,1)
   b.box(q,0,y+2.24,.15,.41,.88,.31,0x222525,M.plastic)
-  for(let i=0;i<2;i++)b.rod(pos(q,0,y+2.465+i*.422,.284),pos(q,0,y+2.465+i*.422,.349),.139,i?0xf82714:0x1d352c,i?M.light:M.plastic,12)
+  for(let i=0;i<2;i++)b.rod(pos(q,0,y+2.465+i*.422,.284),pos(q,0,y+2.465+i*.422,.349),.139,0x1d352c,123+i,12)
 }
 function guardrail(b,city,f,length){
   const y=city.height(f.x,f.z),paint=0x474947

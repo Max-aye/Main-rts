@@ -1,3 +1,4 @@
+import {fleet} from './fleet.js'
 import {Grid,along,TAU,clamp,inside,bounds,closestOnPath} from './geo.js'
 
 export class Obstacles extends Grid {
@@ -32,7 +33,8 @@ export class Obstacles extends Grid {
   }
   car(o){
     const f={x:o.x,z:o.z,u:Math.cos(o.yaw),v:-Math.sin(o.yaw)}
-    this.rect(f,0,0,o.type===4?2.45:o.type===3?2.05:1.88,o.type===4?10.24:o.type===2?4.04:o.type===3?5.25:4.7)
+    const model=fleet[o.type]
+    this.rect(f,0,0,model.w+.066,model.l)
   }
 }
 // Candidate is expressed in the obstacle's local coordinates. Clamp against

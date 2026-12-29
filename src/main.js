@@ -180,7 +180,7 @@ class Walk{
   draw(now,dt,force=false){
     this.g.preview=!!this.fast
     this.world.traffic.moving=this.options.traffic
-    this.world.traffic.update(this.p,dt)
+    this.world.traffic.update(this.p,dt,this.world.people.list)
     this.world.people.update(this.p,dt)
     if(this.fast)this.g.drawFast(now*.001,this.p.alt)
     else this.g.draw(now*.001,this.p.alt)

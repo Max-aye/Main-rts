@@ -1,3 +1,4 @@
+import {signalGLSL} from './signals.js'
 import {openwork,latticeTest} from './rail-finish.js'
 import {splitPlaza} from './theatre-paving.js'
 import {air} from './valley.js'
@@ -39,7 +40,7 @@ vec3 haze(vec3 c){
   return valleyMix(c,(wp-cameraPosition)/max(.001,d),d);
 }
 `
-const build=base+`
+const build=base+signalGLSL+`
 uniform sampler2D writing;
 uniform sampler2DArray rooms;
 ${openwork}
@@ -106,6 +107,7 @@ void main(){
     vec2 k=abs(fract(st)-.5);
     if(k.x<.265&&k.y<.3)value=vec3(.23,.257,.293)*day;
   }else if(kind==15)value+=col*.58;
+  else if(kind>=117&&kind<=124)value=junctionLight(kind,value);
   gl_FragColor=vec4(haze(value),1.);
 }`
 const ground=base+quickWater+paintDistance+`

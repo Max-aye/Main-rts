@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fleet} from './fleet.js'
 import {frontage} from './frontage.js'
 import {along} from './geo.js'
 
@@ -121,15 +122,15 @@ export class NightLights{
   }
   vehicle(c,h,p,v,dx,dz){
     const {x,z,type}=c
-    const L=type===4?5.21:type===2?2.12:type===3?2.54:2.33
-    const w=type===4?.94:.618
-    const y=h+(type===4?.89:.67)
+    const def=fleet[type],L=def.l*.5
+    const w=def.w*(type===4?.421:.326)
     const dir=(p.x-x)*dx+(p.z-z)*dz
     const headlights=dir<0
-    const offset=headlights?-L:L
+    const offset=headlights?-L+def.nose*.186:L-def.tail*.137
+    const y=h+(headlights?[.536,.666,.471,.784,.85,.58,.459]:[.784,.918,.821,.828,.93,.766,.86])[type]
     const rgb=headlights?[.91,.893,.69]:[.86,.079,.023]
     for(const s of [-1,1]){
-      addGlint(this.cars,x+offset*dx+dz*w*s,y,z+offset*dz-dx*w*s,headlights?3.24:2.04,...rgb)
+      addGlint(this.cars,x+offset*dx+dz*w*s,y,z+offset*dz-dx*w*s,headlights?3.24:1.817+.944*(c.brake||0),...rgb)
     }
     if(this.beams.count>=68)return
     v.position.set(x-dx*(L+7.13),h+.095+Math.sin(v.rotation.x)*(L+7.13),z-dz*(L+7.13))

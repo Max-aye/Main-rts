@@ -109,7 +109,7 @@ export class Glazing{
       }
     }
   }
-  populate(){
+  populate(all=false){
     const g=this.g,p=g.camera.position
     for(const [cell,slot] of this.entries){
       const active=Math.abs(cell.x-p.x)<267&&Math.abs(cell.z-p.z)<267
@@ -128,7 +128,7 @@ export class Glazing{
     const mat=new T.Matrix4(),color=new T.Color(),normal=this.norm
     for(const t of g.trees.points){
       const {x,y,z,a,k,scale,wide,tone}=t
-      if((x-p.x)**2+(z-p.z)**2>198**2||normal.x*x+normal.z*z<this.pane.plane-5)continue
+      if((x-p.x)**2+(z-p.z)**2>198**2||!all&&normal.x*x+normal.z*z<this.pane.plane-5)continue
       const tree=this.trees[k]
       if(tree.count>=tree.instanceMatrix.count)continue
       const w=scale*wide*(k===4?.55:1)

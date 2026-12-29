@@ -1,3 +1,4 @@
+import {signalKind,signalAxis} from './signals.js'
 import {enclosure,gateway} from './enclosures.js'
 import {sections,embeddedRails,openRails} from './tracks.js'
 import {platform} from './platform.js'
@@ -87,15 +88,14 @@ export function roadSign(b,g,f,y,kind,x=0,height=2.28,pole=true){
   b.face(f,x,y+height,.072,w,w,0xffffff,M.sign,g.lettering.icon(kind))
   if(kind!=='limit'&&kind!=='stop')b.box(f,x,y+height,-.005,w,w,.074,metal,M.metal)
 }
-function traffic(b,g,f,y,green,cross){
+function traffic(b,g,f,y,axis,cross){
   b.contacts?.circle(f.x,f.z,.116)
   b.pole(f,0,y-.25,0,.093,5.25,metal,M.metal,8,.077)
   b.pole(f,0,y-.2,0,.131,1.1,0x484742,M.metal,8)
   b.box(f,0,y+3.45,.221,.523,1.55,.381,0x272826,M.plastic)
   for(let i=0;i<3;i++){
-    const on=i===(green?0:2)
-    const col=on?(green?0x19f7a6:0xff2a18):[0x1c342d,0x47361d,0x451b1a][i]
-    b.rod(pos(f,0,y+3.72+i*.5,.402),pos(f,0,y+3.72+i*.5,.464),.159,col,on?M.light:M.plastic,12)
+    const col=[0x1c342d,0x47361d,0x451b1a][i]
+    b.rod(pos(f,0,y+3.72+i*.5,.402),pos(f,0,y+3.72+i*.5,.464),.159,col,signalKind(axis,i),12)
     b.box(f,0,y+3.92+i*.5,.513,.441,.047,.29,0x272927,M.plastic)
   }
   if(cross)roadSign(b,g,f,y,'cross',0,2.31,false)
@@ -171,7 +171,7 @@ export function streetDetails(b,g,city,data,pixel,ao,lod){
         const X=hit.x-s*(v*d+u*2.7),Z=hit.z+s*(u*d-v*2.7)
         if(active.some(a=>dist2(X,Z,a.x,a.z)<15)||pixel(X,Z)>0xc00000)continue
         const sign=frame(X,Z,-s*v,s*u)
-        if(p.type==='traffic_signals')traffic(b,g,sign,city.height(X,Z),hit.o.k>=5,true)
+        if(p.type==='traffic_signals')traffic(b,g,sign,city.height(X,Z),signalAxis(u,v),true)
         else roadSign(b,g,sign,city.height(X,Z),'cross')
         active.push(sign)
       }

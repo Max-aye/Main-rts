@@ -102,3 +102,43 @@ test('distant meadow falls back in economy and never leaves the mapped half of a
   assert.equal(meadow.mesh.geometry.instanceCount,0)
   meadow.mesh.geometry.dispose();meadow.mesh.material.dispose()
 })
+
+import {Lawn} from '../src/lawn.js'
+test('low swards follow the 8 m ground triangle, skip wetland and occupy one reusable draw',()=>{
+  const g={scene:new T.Scene(),uniforms:{},qualityIndex:1}
+  const city={height:(x,z)=>3+.064*x-.053*z,vegetation:()=>.61}
+  const turf=new Lawn(city,g),habitat=new Uint8Array(384*384)
+  const cells=new Map([['0:0',{habitat}]]),p={x:.45,z:-.35,alt:0}
+  const cam=new T.PerspectiveCamera(62,1.58,.09,56000)
+  cam.position.set(0,4.7,0)
+  for(const kind of [Land.void,Land.road,Land.lawn|Land.tall,Land.lawn|Land.marsh,Land.walk,Land.yard]){
+    habitat.fill(kind);turf.update(cells,p,true);turf.focus(cam)
+    assert.equal(turf.count,0)
+    assert.equal(turf.mesh.visible,false)
+  }
+  for(const q of [0,1,2]){
+    habitat.fill(Land.lawn|Land.short);g.qualityIndex=q
+    turf.update(cells,p,true);turf.focus(cam)
+    const b=turf.mesh.geometry
+    assert.ok(turf.count>500)
+    for(let i=0;i<turf.count*12;i+=12){
+      const a=turf.pool
+      assert.ok(Math.abs(a[i+1]+.009-city.height(a[i],a[i+2]))<.00003)
+      assert.ok(Math.abs(a[i+8]-.064)<.00001&&Math.abs(a[i+9]+.053)<.00001)
+    }
+    const original=turf.pool.slice(0,turf.count*12)
+    assert.ok(b.drawRange.count>250&&b.drawRange.count<turf.count*6)
+    const block=b.attributes.point.data
+    const dirty=block.version
+    turf.focus(cam);assert.equal(block.version,dirty)
+    cam.rotation.y+=1.533
+    turf.focus(cam);assert.ok(block.version>dirty)
+    assert.equal(b.attributes.point.data,block)
+    turf.clear()
+    turf.update(cells,p,true)
+    assert.deepEqual(turf.pool.slice(0,turf.count*12),original)
+    turf.update(cells,{...p,alt:20},true)
+    assert.equal(turf.mesh.visible,false)
+    assert.equal(b.drawRange.count,0)
+  }
+})

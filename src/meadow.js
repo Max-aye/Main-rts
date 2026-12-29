@@ -1,5 +1,6 @@
 import {bloomScatter} from './bloom.js'
 import {strandScatter} from './strand.js'
+import {Lawn} from './lawn.js'
 import {Sward} from './sward.js'
 import {PatchView} from './patch-view.js'
 import * as T from 'three'
@@ -30,11 +31,12 @@ export class Meadow{
     g.scene.add(mesh)
     this.detail=new Underfoot(city,g)
     this.sward=new Sward(city,g)
+    this.lawn=new Lawn(city,g)
     this.view=g.patches=new PatchView([mesh,...this.detail.meshes])
   }
   clear(){
     this.mesh.count=0;this.last=null
-    this.sward.clear()
+    this.sward.clear();this.lawn.clear()
     for(const mesh of this.detail.meshes)mesh.count=0
     this.view.capture()
   }
@@ -45,6 +47,7 @@ export class Meadow{
     if(!force&&this.last&&this.last.low===(p.alt<7)&&dist2(p.x,p.z,this.last.x,this.last.z)<1.86**2)return
     this.last={x:p.x,z:p.z,low:p.alt<7}
     this.sward.update(cells,p,force)
+    this.lawn.update(cells,p,force)
     const q=g.qualityIndex,rad=[11,17,23][q]
     g.uniforms.meadowRange.value=rad
     mesh.count=0

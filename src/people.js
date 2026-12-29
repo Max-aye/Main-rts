@@ -239,6 +239,7 @@ export class People{
       mesh.setColorAt(0,new T.Color(1,1,1))
       mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);gait.setUsage(T.DynamicDrawUsage)
       mesh.renderOrder=1;this.groups.push(mesh)
+      if(i<6)g.actorShadows.add(mesh,geometry,walkingVert,g.uniforms)
       g.scene.add(mesh)
     }
     const add=(k,item)=>{

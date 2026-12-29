@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {ActorShadows} from './actor-shadows.js'
 import {QuickPath} from './quick.js'
 import {Glazing} from './glass.js'
 import {Reflection} from './reflection.js'
@@ -25,7 +26,7 @@ function releasePixels(tex){
   tex.onUpdate=null
 }
 async function arrayTextures(room=false,fast=false,small=false){
-  const s=small?256:512,w=room?2*s:s,n=room?9:small?35:85
+  const s=small?256:512,w=room?2*s:s,n=room?9:small?36:86
   const cv=document.createElement('canvas')
   cv.width=w;cv.height=s
   const ctx=cv.getContext('2d',{willReadFrequently:true})
@@ -38,7 +39,7 @@ async function arrayTextures(room=false,fast=false,small=false){
     const pixels=ctx.getImageData(0,0,w,s).data
     // Filter thin leaves in premultiplied space. Otherwise a blade shorter
     // than a pixel blends with transparent black as mip levels change.
-    if(!room&&(i>=12&&i<=14||i>=20&&i<=28||i>=63&&i<=65||i===74||i===80)){
+    if(!room&&(i>=12&&i<=14||i>=20&&i<=28||i>=63&&i<=65||i===74||i===80||i===85)){
       for(let j=0;j<pixels.length;j+=4){
         const alpha=pixels[j+3]/255
         pixels[j]*=alpha;pixels[j+1]*=alpha;pixels[j+2]*=alpha
@@ -93,11 +94,12 @@ export class Graphics {
     this.lettering=new Lettering(quality===0||engine.capabilities.maxTextureSize<4096)
     this.uniforms={
       valleyMap:v(null),valleyFrame:v(new T.Vector4()),
-      microDetail:v(0),land:v(null),meadowRange:v(16),time:v(0),sunDir:v(new T.Vector3()),sunColor:v(new T.Vector3()),ambient:v(new T.Vector3()),horizon:v(new T.Vector3()),
+      trafficClock:v(0),microDetail:v(0),land:v(null),meadowRange:v(16),time:v(0),sunDir:v(new T.Vector3()),sunColor:v(new T.Vector3()),ambient:v(new T.Vector3()),horizon:v(new T.Vector3()),
       day:v(1),night:v(0),rain:v(0),sky:v(null),skyOffset:v(0),tiles:v(null),rooms:v(null),writing:v(this.lettering.texture),
       quickReflect:v(0),mirrorOn:v(0),mirrorLevel:v(0),waterClass:v(5),mirrorTex:v(null),mirrorVP:v(new T.Matrix4()),
       shade:v(null),lightVP:v(new T.Matrix4()),shadowStep:v(0),fogDensity:v(.0015),nearRadius:v(195)
     }
+    this.actorShadows=new ActorShadows(this)
     if(this.cpu)this.quick=new QuickPath(this)
     this.solid=material(this.uniforms,worldFrag)
     this.pane=material(this.uniforms,paneFrag,{defines:{FOUNTAIN:1},transparent:true,depthWrite:false,forceSinglePass:true})
@@ -214,6 +216,7 @@ export class Graphics {
     this.dirty=false;this.lastShadow=now
   }
   drawFast(t,alt){
+    this.uniforms.actorStep.value=0
     this.quick||=new QuickPath(this)
     this.ridges?.select(this.camera,true)
     this.patches?.all()
@@ -231,10 +234,13 @@ export class Graphics {
     this.forest?.focus(this.camera,alt)
     this.valley?.update(this.camera,alt)
     this.patches?.focus(this.camera)
+    this.lawn?.focus(this.camera)
     this.reflection.draw(t,alt,this.dirty)
     if(this.mode===3)this.uniforms.fogDensity.value*=1.53
     const refresh=this.dirty
     this.shadows(t)
+    this.actorShadows.draw(alt)
+    this.streetProbe?.draw(t,alt,refresh)
     this.glass.draw(t,alt,refresh)
     if(this.lens&&!this.plain)this.lens.draw()
     else this.renderer.render(this.scene,this.camera)

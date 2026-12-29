@@ -1,3 +1,5 @@
+import {signalGLSL} from './signals.js'
+import {movingShadow} from './actor-shadows.js'
 import {openwork,latticeTest} from './rail-finish.js'
 import {air} from './valley.js'
 import {metalPanel} from './memorial-metal.js'
@@ -206,6 +208,7 @@ vec3 skySample(vec3 r){
  c+=sunColor*(.23*pow(a,24.)+.4*pow(a,172.)+pow(a,1050.));
  return c;
 }
+${movingShadow}
 float shadow(vec3 p,vec3 n){
  if(shadowStep<=0.)return 1.;
  vec4 q=lightVP*vec4(p+n*shadowStep*69.,1.);
@@ -218,7 +221,8 @@ float shadow(vec3 p,vec3 n){
  a+=texture(shade,uvw+vec3(-b,-.3*b,0));
  a+=texture(shade,uvw+vec3(-.3*b,b,0));
  a+=texture(shade,uvw+vec3(.3*b,-b,0));
- return mix(a*.25,1.,smoothstep(.82,1.,f));
+ float sky=mix(a*.25,1.,smoothstep(.82,1.,f));
+ return sky>.01?min(sky,castShade(p,n)):sky;
 }
 vec3 light(vec3 base,vec3 n,float sh){
  float skyview=.87+.13*n.y;
@@ -237,7 +241,7 @@ vec3 finishColor(vec3 c,vec3 ray,float distanceToEye){
  return c;
 }
 `
-export const worldFrag=common+finishes+masonry+roadFurniture+industrial+`
+export const worldFrag=common+signalGLSL+finishes+masonry+roadFurniture+industrial+`
 uniform sampler2D writing;
 uniform sampler2DArray rooms;
 vec3 interiorPhoto(vec2 uv,vec3 ray,vec3 n,float k){
@@ -679,6 +683,7 @@ ${fountainPaving}
      c=mix(c,refl,(kind==10?.35:kind==25?.18:kind==43?.192:kind==70?.072:.085)+.31*fres);
      c+=sh*sunColor*pow(max(0.,dot(reflect(ray,n),sunDir)),kind==18?65.:32.)*1.4;
    }
+   if(kind>=117&&kind<=124)c=junctionLight(kind,c);
    if(kind==15)c+=base*(.37+night*.79);
    if(night>.5&&(kind==1||kind==83||kind==100)){
      float falloff=smoothstep(.71,.99,st.y/max(1.,ceil(st.y)))*.06;

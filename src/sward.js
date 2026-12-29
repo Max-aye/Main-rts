@@ -68,9 +68,9 @@ void main(){
   gl_FragColor=vec4(finishColor(c,ray,d),1.);
 }`
 // Counting sort keeps the patch list ordered from closest to farthest.
-// It is allocated only after entering the first mapped tall grass area.
+// The terrain sampling pass for low grass shares this array.
 let offsets=null
-function grid(){
+export function ringOffsets(){
   if(offsets)return offsets
   const ends=new Uint32Array(104*104)
   for(let j=-103;j<=103;j++)for(let i=-103;i<=103;i++){
@@ -130,7 +130,7 @@ export class Sward{
       lookup.set(x*4096+z,c.habitat)
     }
     if(lookup.size){
-      const rings=grid()
+      const rings=ringOffsets()
       for(let t=0;t<rings.length&&count<capacity;t+=3){
         const d2=rings[t]
         if(d2>=R*R)break
