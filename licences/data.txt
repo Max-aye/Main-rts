@@ -1,0 +1,35 @@
+Геоданные © участники OpenStreetMap. ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Geofabrik, Far Eastern Federal District, 2026-12-28T21:21:02Z.
+https://download.geofabrik.de/russia/far-eastern-fed-district/
+
+Additional points of interest from AllThePlaces (CC0), via Overture Maps
+Foundation, release 2026-12-16.0.
+https://www.alltheplaces.xyz/  https://overturemaps.org/attribution/
+
+The derived database in data/city.bin is distributed under ODbL 1.0.
+It contains gzip-compressed JSON. The schema and build scripts accompany the game.
+
+Elevation in data/terrain.bin and data/ridges.bin uses Copernicus DEM GLO-30.
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
+Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
+European Union and ESA, all rights reserved.
+https://registry.opendata.aws/copernicus-dem/
+
+The satellite layer (art/land.webp) and vegetation field (data/terrain.bin)
+contain modified Copernicus Sentinel data (2026). Sentinel-2 L2A, 10 m,
+visible, red and near-infrared bands, masked with the 20 m classification.
+S2A_53UPS_20260830_1_L2A + S2A_53UPR_20260830_1_L2A, 30 August 2026.
+July backup for areas affected by cloud (24 July 2026).
+The longer-range scenery (data/ridges.bin) uses 80 m TCI and SCL
+overviews of the same scenes, filtered and aggregated to a 128 m grid.
+S2B_53UPS_20260724_0_L2A + S2B_53UPR_20260724_0_L2A, processed and reprojected.
+The shore estimates use the July, August and September views and
+S2A_53UPS_20261009_1_L2A + S2A_53UPR_20261009_1_L2A (9 October 2026).
+Seasonal canopy estimate additionally uses red, NIR and SCL from
+S2A_53UPS_20260919_1_L2A + S2A_53UPR_20260919_1_L2A (19 September 2026),
+S2A_53UPS_20261208_1_L2A + S2A_53UPR_20261208_1_L2A (8 December 2026),
+S2B_53UPS_20260105_0_L2A + S2B_53UPR_20260105_0_L2A (5 January 2026, gap fill).
+https://dataspace.copernicus.eu/
+https://registry.opendata.aws/sentinel-2-l2a-cogs/

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#151c23">
+  <meta name="description" content="Пешая прогулка по Комсомольску-на-Амуре в 3D. Улицы, дома и набережная, вид с высоты и фотографии городских панорам.">
+  <link rel="icon" href="./icon.svg">
+  <title>Комсомольск-на-Амуре · Прогулка по городу</title>
+  <style>body{color:#fff;background:#141f29;margin:0;font:16px sans-serif}#view{width:100vw;height:100dvh;display:block}#loading{z-index:80;background:#15222f;place-items:center;display:grid;position:fixed;inset:0}[hidden]{display:none!important}body.booting #hud{visibility:hidden}</style>
+  <script type="module" crossorigin src="./assets/index-CE5eVkfM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DcJPvCQO.css">
+</head>
+<body class="booting">
+  <main id="scene">
+    <canvas id="view" aria-label="Трёхмерная прогулка по Комсомольску-на-Амуре" tabindex="0"></canvas>
+    <div id="vignette"></div>
+    <div id="markers"></div>
+    <div id="tapmark" hidden></div>
+    <div id="aim"></div>
+  </main>
+
+  <div id="hud">
+    <button id="location" class="location" aria-label="Выбрать место на карте">
+      <span class="location-top"><i data-i="MapPin" data-s="15"></i><span id="town-name">Комсомольск-на-Амуре</span></span>
+      <span id="where">Площадь Ленина</span>
+    </button>
+    <div class="compass" aria-hidden="true">
+      <div id="compass-face"></div><span class="needle"></span>
+    </div>
+    <nav id="controls" aria-label="Окружение и настройки">
+      <button id="time" class="glass pill" aria-label="Время суток и погода" aria-expanded="false"><i data-i="Sun"></i><span>День</span><i data-i="ChevronDown" data-s="15"></i></button>
+      <button id="audio" class="glass circle" aria-label="Включить звуки города" data-hint="Звук"><i data-i="VolumeX"></i></button>
+      <button id="options" class="glass circle" aria-label="Настройки" data-hint="Настройки"><i data-i="Settings"></i></button>
+      <button id="expand" class="glass circle" aria-label="На весь экран" data-hint="На весь экран"><i data-i="Maximize"></i></button>
+      <div id="times" class="panel small-drop" hidden></div>
+    </nav>
+    <div id="flying" class="glass" hidden><span id="altitude"></span><button aria-label="Выше" id="ascend"><i data-i="ArrowUp" data-s="17"></i></button><button aria-label="Ниже" id="descend"><i data-i="ArrowDown" data-s="17"></i></button></div>
+    <button id="mini" aria-label="Открыть карту" title="Открыть карту (M)"><canvas id="mini-map"></canvas><span class="map-plus"><i data-i="Expand" data-s="16"></i></span></button>
+    <div id="stick" aria-label="Джойстик движения"><span></span></div>
+    <div class="guides" id="guides">
+      <span class="guide"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Ходьба</span>
+      <span class="guide"><kbd>Shift</kbd>Бег</span>
+      <span class="guide"><i data-i="Mouse" data-s="19"></i>Обзор</span>
+      <span class="guide inspect-hint"><i data-i="MousePointerClick" data-s="17"></i>Клик по дому</span>
+      <button id="help" class="help" aria-label="Управление" data-hint="Управление"><i data-i="CircleHelp" data-s="19"></i></button>
+    </div>
+    <div id="actions" aria-label="Действия">
+      <button id="fly" class="glass circle" data-hint="Вид с высоты · F" aria-label="Вид с высоты"><i data-i="Drone" data-s="22"></i></button>
+      <button id="photo" class="glass circle" data-hint="Сделать фото · K" aria-label="Сделать фото"><i data-i="Camera" data-s="21"></i></button>
+      <button id="labels" class="glass circle" data-hint="Места рядом · L" aria-label="Места рядом"><i data-i="MapPin" data-s="21"></i></button>
+    </div>
+    <div class="buttons">
+      <button id="panorama" aria-label="Уличная панорама" class="glass pill"><i data-i="panorama" data-s="22"></i><span>Панорама</span></button>
+      <button id="open-map" class="pill primary"><i data-i="Map" data-s="21"></i><span>Карта</span><kbd>M</kbd></button>
+    </div>
+    <aside id="house" class="glass" hidden aria-label="Сведения о здании" aria-live="polite"></aside>
+    <nav id="walking" hidden aria-label="Пеший маршрут">
+      <button id="targetBadge" class="glass pill" aria-label="Завершить маршрут" hidden></button>
+      <button id="follow" class="pill primary" hidden></button>
+    </nav>
+    <button id="credit" class="credit" aria-label="Источники и лицензии">© OpenStreetMap</button>
+  </div>
+  <button id="showHud" class="glass circle" hidden aria-label="Показать интерфейс"><i data-i="Eye"></i></button>
+  <div id="toast" role="status" hidden></div>
+  <div id="shade" hidden>
+    <section id="dialog" class="panel" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <header class="dialog-head"><h2 id="modal-heading"></h2><button class="close" id="close-dlg" aria-label="Закрыть"><i data-i="X"></i></button></header>
+      <div id="contents"></div>
+    </section>
+  </div>
+  <section id="atlas" hidden aria-label="Карта города">
+    <div class="big-map">
+      <canvas id="city-map" aria-label="Карта. Выберите точку для перехода"></canvas>
+      <button id="satellite" class="pill panel" aria-pressed="false"><i data-i="Layers" data-s="17"></i><span>Спутник</span></button>
+      <div class="zoom-stack panel">
+        <button id="zoom-in" aria-label="Приблизить"><i data-i="Plus"></i></button>
+        <button id="zoom-out" aria-label="Отдалить"><i data-i="Minus"></i></button>
+        <button id="recenter" aria-label="Моё положение"><i data-i="LocateFixed"></i></button>
+      </div>
+      <span id="map-owner" class="map-attribution">© OpenStreetMap · ODbL</span>
+      <div id="selection" class="panel" hidden></div>
+    </div>
+    <aside id="catalog">
+      <header class="dialog-head"><h2>Карта города</h2><button id="back" class="close" aria-label="Вернуться к прогулке"><i data-i="X"></i></button></header>
+      <label id="searchbar"><i data-i="Search" data-s="19"></i><input id="find" type="search" spellcheck="false" autocomplete="off" placeholder="Адрес, место или координаты" aria-label="Поиск по адресу, названию или координатам"></label>
+      <div class="filters" id="filters"></div>
+      <div class="list-head"><span id="found">Места для прогулки</span><button id="save-here" aria-label="Сохранить текущий вид"><i data-i="Bookmark" data-s="15"></i>Сохранить вид</button></div>
+      <div id="results"></div>
+      <div class="catalog-note">Выберите место из списка или точку на карте</div>
+    </aside>
+    <button class="close panel map-return" id="map-return" aria-label="Вернуться к прогулке"><i data-i="X"></i></button>
+  </section>
+  <section id="photo-world" hidden aria-label="Уличная панорама">
+    <div id="pano-strip">
+      <button id="pano-back" class="pill glass"><i data-i="ArrowLeft"></i><span>В 3D</span></button>
+      <div class="pano-title"><b id="pano-place"></b><span>Яндекс Панорамы</span></div>
+      <div id="other-maps"></div>
+    </div>
+    <div id="pano-frame"></div>
+    <div id="pano-info">Съёмка доступна на отдельных улицах. Панораму можно исследовать мышью или касанием.</div>
+  </section>
+  <div id="loading">
+    <div class="load-content">
+      <div class="emblem"><svg viewBox="0 0 64 64" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" stroke-linejoin="round" fill="none"><path d="M22 40V26h5v-8l5-9 5 9v8h5v14M32 6v5m-6 15h12m-6 4v6M12 43V31l10 4m30 8V31l-10 4M10 48q7 2 14-1t15 0 15-1M15 54q6 .5 11-2t13 0 11-.5"/></svg></div>
+      <div class="load-city">Комсомольск-на-Амуре</div>
+      <div class="progress"><div id="progress"></div></div>
+      <div id="load-status" role="status">Загружаем город…</div>
+      <div id="recover" hidden></div>
+    </div>
+  </div>
+  <noscript>Для прогулки включите JavaScript в браузере.</noscript>
+</body>
+</html>
