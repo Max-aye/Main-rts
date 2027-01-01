@@ -8,8 +8,8 @@
   <link rel="icon" href="./icon.svg">
   <title>Комсомольск-на-Амуре · Прогулка по городу</title>
   <style>body{color:#fff;background:#141f29;margin:0;font:16px sans-serif}#view{width:100vw;height:100dvh;display:block}#loading{z-index:80;background:#15222f;place-items:center;display:grid;position:fixed;inset:0}[hidden]{display:none!important}body.booting #hud{visibility:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-Bwns-yIU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DcJPvCQO.css">
+  <script type="module" crossorigin src="./assets/index-fqnhsbow.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CPhdAfid.css">
 </head>
 <body class="booting">
   <main id="scene">
@@ -37,6 +37,8 @@
     </nav>
     <div id="flying" class="glass" hidden><span id="altitude"></span><button aria-label="Выше" id="ascend"><i data-i="ArrowUp" data-s="17"></i></button><button aria-label="Ниже" id="descend"><i data-i="ArrowDown" data-s="17"></i></button></div>
     <button id="mini" aria-label="Открыть карту" title="Открыть карту (M)"><canvas id="mini-map"></canvas><span class="map-plus"><i data-i="Expand" data-s="16"></i></span></button>
+    <button id="wicket" class="glass pill" hidden aria-keyshortcuts="U"><i data-i="Hand" data-s="18"></i><span>Открыть калитку</span><kbd>U</kbd></button>
+    <button id="cabin" class="glass pill" hidden aria-pressed="false" aria-keyshortcuts="B"><i data-i="wheel" data-s="19"></i><span>Сесть за руль</span><kbd>B</kbd></button>
     <div id="stick" aria-label="Джойстик движения"><span></span></div>
     <div class="guides" id="guides">
       <span class="guide"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Ходьба</span>
@@ -46,6 +48,8 @@
       <button id="help" class="help" aria-label="Управление" data-hint="Управление"><i data-i="CircleHelp" data-s="19"></i></button>
     </div>
     <div id="actions" aria-label="Действия">
+      <button id="wipers" class="glass circle" aria-label="Дворники" aria-keyshortcuts="X" aria-pressed="false" hidden><i data-i="wipers" data-s="22"></i></button>
+      <button id="stance" class="glass circle" aria-label="Присесть" data-hint="Присесть · Z" aria-pressed="false" aria-keyshortcuts="Z" hidden></button>
       <button id="fly" class="glass circle" data-hint="Вид с высоты · F" aria-label="Вид с высоты"><i data-i="Drone" data-s="22"></i></button>
       <button id="photo" class="glass circle" data-hint="Сделать фото · K" aria-label="Сделать фото"><i data-i="Camera" data-s="21"></i></button>
       <button id="labels" class="glass circle" data-hint="Места рядом · L" aria-label="Места рядом"><i data-i="MapPin" data-s="21"></i></button>
@@ -85,7 +89,14 @@
       <header class="dialog-head"><h2>Карта города</h2><button id="back" class="close" aria-label="Вернуться к прогулке"><i data-i="X"></i></button></header>
       <label id="searchbar"><i data-i="Search" data-s="19"></i><input id="find" type="search" spellcheck="false" autocomplete="off" placeholder="Адрес, место или координаты" aria-label="Поиск по адресу, названию или координатам"></label>
       <div class="filters" id="filters"></div>
-      <div class="list-head"><span id="found">Места для прогулки</span><button id="save-here" aria-label="Сохранить текущий вид"><i data-i="Bookmark" data-s="15"></i>Сохранить вид</button></div>
+      <div class="list-head">
+        <span id="found">Места для прогулки</span>
+        <div class="view-actions">
+          <button id="save-here" aria-label="Сохранить текущий вид"><i data-i="Bookmark" data-s="15"></i>Сохранить вид</button>
+          <button id="share-here" title="Копировать ссылку на текущий вид и погоду" aria-label="Копировать ссылку на текущий вид и погоду"><i data-i="Link2" data-s="17"></i>Ссылка</button>
+        </div>
+      </div>
+      <input id="share-url" aria-label="Ссылка на текущий вид" readonly hidden>
       <div id="results"></div>
       <div class="catalog-note">Выберите место из списка или точку на карте</div>
     </aside>
@@ -94,10 +105,22 @@
   <section id="photo-world" hidden aria-label="Уличная панорама">
     <div id="pano-strip">
       <button id="pano-back" class="pill glass"><i data-i="ArrowLeft"></i><span>В 3D</span></button>
-      <div class="pano-title"><b id="pano-place"></b><span>Яндекс Панорамы</span></div>
+      <div class="pano-title"><b id="pano-place"></b><span id="pano-provider">Яндекс Панорамы</span></div>
       <div id="other-maps"></div>
     </div>
-    <div id="pano-frame"></div>
+    <div id="pano-controls" hidden>
+      <select id="pano-angle" aria-label="Ракурс у дома"></select>
+      <div role="group" aria-label="Что показать" id="pano-display">
+        <button data-display="street" aria-pressed="false">Панорама</button>
+        <button data-display="game" aria-pressed="false">Игра</button>
+        <button data-display="both" aria-pressed="false">Оба</button>
+      </div>
+      <button id="pano-reset" aria-label="Восстановить ракурс панорамы" title="Восстановить ракурс панорамы"><i data-i="LocateFixed" data-s="18"></i></button>
+    </div>
+    <div id="pano-deck">
+      <div id="pano-frame"></div>
+      <div id="pano-still" hidden></div>
+    </div>
     <div id="pano-info">Съёмка доступна на отдельных улицах. Панораму можно исследовать мышью или касанием.</div>
   </section>
   <div id="loading">

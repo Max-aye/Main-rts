@@ -1,0 +1,26 @@
+Pedestrians and passengers
+==========================
+
+Adapted, clothed adult figures from the MakeHuman project's CC0 1.0 graphics
+assets, with new shape blends, tailoring, animation rig, ambient occlusion,
+texture atlas, materials, articulation and levels of detail.
+
+Base mesh, shape targets, joint landmarks and weights
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482
+https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md#c-the-license-for-the-bundled-assets
+Contributors include Manuel Bastioni, Data Collection AB, Joel Palmius,
+Jonas Hauquier and the MakeHuman team. This game contains no MakeHuman program code.
+
+MakeHuman system assets and community CC0 asset packs
+https://static.makehumancommunity.org/assets/assetpacks.html
+https://files.makehumancommunity.org/asset_packs/
+Only the _cc0.zip distributions of makehuman_system_assets, shirts01,
+pants01, shoes01, hair01, suits01, glasses01, dress01, skins01 and skins02
+were used. Thanks to MargaretToigo, Cortu, namuhekam, Elvaerwyn, culturalibre,
+RehmanPolanski, kwnet_at, OnlyTheGhosts and jartur69.
+
+Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+People, vehicle registrations, occupancy, trajectories, light phases and
+timetables in the simulation are fictional. No live location data is collected.
