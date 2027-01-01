@@ -1,8 +1,14 @@
 # Комсомольск-на-Амуре · Прогулка по городу
 
-[![Играть в браузере](docs/play.svg)](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site)
+[![Играть в браузере](docs/play.svg)](https://max-aye.github.io/Main-rts/)
 
-[Открыть игру](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site) · [Набережная](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site/?place=river) · [Парк Гагарина](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site/?place=gagarin) · [Скачать игру для запуска без сети](https://github.com/Max-aye/Main-rts/archive/refs/heads/amur-standalone.zip)
+[Играть на GitHub Pages](https://max-aye.github.io/Main-rts/) · [Запасная ссылка](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site) · [Набережная](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site/?place=river) · [Парк Гагарина](https://komsomolsk-amur-3d.maximmmmmmmm.chatgpt.site/?place=gagarin) · [Скачать игру для запуска без сети](https://github.com/Max-aye/Main-rts/archive/refs/heads/amur-standalone.zip)
+
+**[Версия 1.1](https://github.com/Max-aye/Main-rts/releases/tag/amur-v1.1.0)** · [Литейная, 74](https://max-aye.github.io/Main-rts/?place=liteynaya74&light=noon) · [За рулём «Нивы» в ливень](https://max-aye.github.io/Main-rts/?place=nivaCabin&light=downpour) · [Гроза над Амуром](https://max-aye.github.io/Main-rts/?place=amur&light=storm)
+
+У калитки нажмите **U**, у двери одной из двух припаркованных «Нив» — **B**. В дождь **X** включает и выключает дворники. На телефоне используйте кнопки на экране.
+
+Для запуска последней версии используйте кнопку «Играть», [ветку с веб-сборкой](https://github.com/Max-aye/Main-rts/tree/gh-pages) или [автономную версию](https://github.com/Max-aye/Main-rts/tree/amur-standalone). Исходники в этой ветке относятся к более ранней версии игры.
 
 Браузерная 3D-прогулка от первого лица. Начальная точка находится на площади Ленина перед Домом со шпилем. Можно пройти по проспектам, посмотреть вывески и адреса, спуститься к Амуру, следовать по маршруту или подняться над крышами.
 
